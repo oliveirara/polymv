@@ -1,3 +1,4 @@
+from libc.limits cimport INT_MAX
 from libc.stdlib cimport malloc, free
 cimport numpy as np
 import numpy as np
@@ -56,7 +57,7 @@ def fvs(np.ndarray[double, ndim=1] input1, np.ndarray[double, ndim=1] input2, in
     input1 = np.ascontiguousarray(input1, dtype=np.float64)
     input2 = np.ascontiguousarray(input2, dtype=np.float64)
 
-    cdef int tamanho_output = LMAX - 2
+    cdef int tamanho_output = LMAX - 1
 
     cdef np.ndarray[double, ndim=1] output1 = np.zeros(tamanho_output, dtype=np.float64)
     cdef np.ndarray[double, ndim=1] output2 = np.zeros(tamanho_output, dtype=np.float64)
@@ -89,6 +90,8 @@ def frechet_single(theta, phi):
         raise ValueError("theta and phi must have the same length")
     if t.shape[0] == 0:
         raise ValueError("theta and phi must be non-empty")
+    if t.shape[0] > INT_MAX:
+        raise ValueError("theta and phi must have at most INT_MAX elements")
     if not (np.isfinite(t).all() and np.isfinite(p).all()):
         raise ValueError("theta and phi must be finite")
     cdef double out_theta = 0.0
