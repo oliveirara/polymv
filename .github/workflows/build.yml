@@ -6,11 +6,13 @@ on:
       - main
     paths:
       - 'src/**'
+      - 'tests/**'
       - 'Makefile'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/**'
+      - 'tests/**'
       - 'Makefile'
   workflow_dispatch:
     inputs:
@@ -46,4 +48,12 @@ jobs:
 
       - run: |
           make install PYTHON_VERSION=${{ matrix.python-version }}
+        shell: bash -el {0}
+
+      - name: Run tests
+        run: |
+          conda activate polymv
+          pip install pytest scipy
+          export LD_LIBRARY_PATH="${CONDA_PREFIX}/lib:${HOME}/.local/lib:${LD_LIBRARY_PATH}"
+          pytest tests -v
         shell: bash -el {0}

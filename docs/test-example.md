@@ -56,11 +56,18 @@ FUNCTIONS
             array: An array for all multipole vectors in spherical coordinates (theta, phi in radians) from l=2 to lmax.
     frechet_single(theta, phi)
         Compute a single Fréchet vector for an arbitrary set of polar unit vectors.
+
+        No antipodal symmetry is assumed. Unlike fvs(), the result is not folded
+        into the northern hemisphere: for headless data, pass each vector together
+        with its antipode (as mvs() already does, whereas fvs() does not) and treat
+        the result as an axis.
+
         Parameters:
             theta: polar angles in radians
             phi:   azimuthal angles in radians
         Returns:
-            (out_theta, out_phi): scalar floats
+            (out_theta, out_phi): scalar floats, out_theta in [0, pi] and
+            out_phi in [0, 2*pi)
 
 
 FILE

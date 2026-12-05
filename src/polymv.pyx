@@ -70,11 +70,18 @@ def fvs(np.ndarray[double, ndim=1] input1, np.ndarray[double, ndim=1] input2, in
 def frechet_single(theta, phi):
     """
     Compute a single Fréchet vector for an arbitrary set of polar unit vectors.
+
+    No antipodal symmetry is assumed. Unlike fvs(), the result is not folded
+    into the northern hemisphere: for headless data, pass each vector together
+    with its antipode (as mvs() already does, whereas fvs() does not) and treat
+    the result as an axis.
+
     Parameters:
         theta: polar angles in radians
         phi:   azimuthal angles in radians
     Returns:
-        (out_theta, out_phi): scalar floats
+        (out_theta, out_phi): scalar floats, out_theta in [0, pi] and
+        out_phi in [0, 2*pi)
     """
     cdef np.ndarray[double, ndim=1, mode="c"] t = np.ascontiguousarray(theta, dtype=np.float64).ravel()
     cdef np.ndarray[double, ndim=1, mode="c"] p = np.ascontiguousarray(phi, dtype=np.float64).ravel()
