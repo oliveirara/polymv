@@ -81,10 +81,19 @@ void guess_single(int ell, const double *x, const double *y, const double *z,
   }
   // Second pass, finer grain search around the first guess
   const long NSIDE_FINE = 1024;
-  const long npix_fine = 12 * NSIDE_FINE * NSIDE_FINE ; // Full sky search with NSIDE=1024, no antipode pairing, so we use all pixels
   const double search_radius = cos(2 * M_PI / 180.0); // 2 degree search radius
   psi_min = 1.0e300; // reset psi_min for the finer search
-  for (long ipix = 0; ipix < npix_fine; ipix++) {
+
+  // Only rings whose colatitude is within the search radius can contain pixels
+  // inside the disc, and RING ordering stores rings north to south.
+  double theta_c, phi_c;
+  vec2ang(guess, &theta_c, &phi_c);
+  const double band = (2.0 + 0.5) * M_PI / 180.0;
+  long ipix_lo, ipix_hi;
+  ang2pix_ring(NSIDE_FINE, fmax(0.0, theta_c - band), 0.0, &ipix_lo);
+  ang2pix_ring(NSIDE_FINE, fmin(M_PI, theta_c + band), 2.0 * M_PI - 1e-9, &ipix_hi);
+
+  for (long ipix = ipix_lo; ipix <= ipix_hi; ipix++) {
     double vec[3];
     pix2vec_ring(NSIDE_FINE, ipix, vec);
 
