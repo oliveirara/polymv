@@ -23,7 +23,7 @@ conda activate "${ENV_NAME}"
 
 # Core dependencies
 ${PKG_MANAGER} install \
-  autoconf automake bison cfitsio cmake cython doxygen flex gcc gmp gfortran gxx help2man \
+  autoconf automake bison cfitsio chealpix cmake cython doxygen flex gcc gmp gfortran gxx help2man \
   libcurl libgcrypt libgfortran5 libtool m4 make nlopt pkg-config texinfo zlib -y
 
 # Extra channel dependency (adjust as needed)

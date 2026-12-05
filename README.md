@@ -21,7 +21,7 @@
 
 Make sure the following are installed on your system:
 
-- Python 3.10–3.13
+- Python 3.12–3.13
 - GCC or another default Unix compiler
 - [Miniforge](https://github.com/conda-forge/miniforge) package manager
 
@@ -38,9 +38,11 @@ Make sure the following are installed on your system:
    ```
 
 2. Review the [Makefile](./Makefile)
-   It will install the following user-level dependencies:
-   - MPSolve
-   - chealpix
+   It compiles MPSolve as a user-level dependency; everything else, including chealpix, comes from conda-forge.
+
+   > **Upgrading from an older install:** chealpix now comes from conda-forge (the official HEALPix C library)
+   > instead of being compiled into `~/.local`. Remove the old copy so it does not shadow the new one:
+   > `rm -f ~/.local/lib/libchealpix* ~/.local/include/chealpix.h`
 
 3. Customize the [config.mk](./config.mk)
    Adjust these settings as needed:
