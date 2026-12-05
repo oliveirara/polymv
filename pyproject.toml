@@ -104,6 +104,10 @@ ignore = [
     "TRY003",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+# pytest relies on plain assert statements
+"tests/**" = ["S101"]
+
 [tool.ruff.format]
 preview = true
 
@@ -114,4 +118,8 @@ dev = [
     "mkdocs-open-in-new-tab>=1.0.8",
     "mkdocstrings>=0.29.1",
     "mkdocstrings-python>=1.16.11",
+]
+test = [
+    "pytest>=8.0",
+    "scipy>=1.13",
 ]
