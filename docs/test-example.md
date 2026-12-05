@@ -54,9 +54,14 @@ FUNCTIONS
 
         Returns:
             array: An array for all multipole vectors in spherical coordinates (theta, phi in radians) from l=2 to lmax.
+    frechet_single(theta, phi)
+        Compute a single Fréchet vector for an arbitrary set of polar unit vectors.
+        Parameters:
+            theta: polar angles in radians
+            phi:   azimuthal angles in radians
+        Returns:
+            (out_theta, out_phi): scalar floats
 
-DATA
-    __test__ = {}
 
 FILE
     /home/renan/polymv-project/polymv/polymv/polymv.cpython-312-x86_64-linux-gnu.so
@@ -150,4 +155,17 @@ print("phi:", fvs[1][:5])
 ```
 theta: [0.61105855 1.18990493 1.3201296  1.56128225 0.35433486]
 phi:   [4.30053475 2.58923118 4.61933201 6.0707641  0.62762944]
+```
+
+---
+
+## Compute Single Fréchet Vector
+
+Because `fvs()` folds every Fréchet vector into the northern hemisphere, pass each vector together with its antipode when computing a mean axis:
+
+```python
+theta = np.concatenate([fvs[0], np.pi - fvs[0]])
+phi = np.concatenate([fvs[1], (fvs[1] + np.pi) % (2 * np.pi)])
+fvs_single = polymv.frechet_single(theta, phi)
+print("(theta, phi) =", fvs_single)
 ```
