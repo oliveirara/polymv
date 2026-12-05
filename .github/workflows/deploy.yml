@@ -4,26 +4,42 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'docs/**'
+      - 'mkdocs.yml'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy:
+  docs:
     runs-on: ubuntu-latest
+    permissions:
+      # gh-deploy pushes the built site to the gh-pages branch
+      contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: |
-          pip install mkdocs mkdocs-material mkdocs-open-in-new-tab mkdocstrings mkdocstrings-python pymdown-extensions
+      # Only the docs tools from the locked `dev` group; the package itself
+      # (C extension) is not needed to build the site.
+      - name: Install documentation dependencies
+        run: uv sync --locked --only-group dev
+
+      - name: Build documentation
+        run: uv run --no-sync mkdocs build --strict
 
       - name: Deploy documentation
-        run: mkdocs gh-deploy --force --clean --verbose
+        if: github.event_name != 'pull_request'
+        run: uv run --no-sync mkdocs gh-deploy --force --clean --verbose

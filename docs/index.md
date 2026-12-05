@@ -1,6 +1,6 @@
 # polymv
 
-<a href="http://ascl.net/2007.009"><img src="https://img.shields.io/badge/ascl-2007.009-blue.svg?colorB=262255" alt="ascl:2007.009" /></a> [![GitHub license](https://img.shields.io/github/license/oliveirara/polymv)](https://github.com/oliveirara/polymv/blob/master/LICENSE) ![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/oliveirara/polymv)
+<a href="http://ascl.net/2007.009"><img src="https://img.shields.io/badge/ascl-2007.009-blue.svg?colorB=262255" alt="ascl:2007.009" /></a> [![GitHub license](https://img.shields.io/github/license/oliveirara/polymv)](https://github.com/oliveirara/polymv/blob/main/LICENSE) ![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/oliveirara/polymv)
 
 Welcome to the **polymv** documentation!
 
@@ -19,7 +19,7 @@ Welcome to the **polymv** documentation!
 To get started with **polymv**, please refer to the following sections:
 
 * [Installation](#installation)
-- [Usage](./usage.md)
+* [Usage](./usage.md)
 * [Examples](./test-example.md)
 
 ### Installation
@@ -28,7 +28,7 @@ To get started with **polymv**, please refer to the following sections:
 
 Make sure the following are installed on your system:
 
-* Python ≥ 3.10
+* Python 3.12–3.13
 * GCC or another default Unix compiler
 * [Miniforge](https://github.com/conda-forge/miniforge) package manager
 
@@ -44,9 +44,11 @@ Make sure the following are installed on your system:
    cd polymv
    ```
 
-2. Review the [Makefile](https://github.com/oliveirara/polymv/blob/main/Makefile). It will install the following user-level dependencies:
-    - MPSolve
-    - chealpix
+2. Review the [Makefile](https://github.com/oliveirara/polymv/blob/main/Makefile). It compiles MPSolve as a user-level dependency; everything else, including chealpix, comes from conda-forge.
+
+    > **Upgrading from an older install:** chealpix now comes from conda-forge (the official HEALPix C library)
+    > instead of being compiled into `~/.local`. Remove the old copy so it does not shadow the new one:
+    > `rm -f ~/.local/lib/libchealpix* ~/.local/include/chealpix.h`
 
 3. Customize the [config.mk](https://github.com/oliveirara/polymv/blob/main/config.mk). Adjust these settings as needed:
     - Installation directory (defaults to user home directory)
