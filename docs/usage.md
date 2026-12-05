@@ -132,7 +132,7 @@ np.vstack(fvs).shape
 
 **Output:**
 ```
-(2, 1498)
+(2, 1499)
 ```
 
 Show a sample:
