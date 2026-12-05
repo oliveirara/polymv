@@ -82,6 +82,8 @@ def frechet_single(np.ndarray[double, ndim=1] theta, np.ndarray[double, ndim=1] 
         raise ValueError("theta and phi must have the same length")
     if theta.shape[0] == 0:
         raise ValueError("theta and phi must be non-empty")
+    if not (np.isfinite(theta).all() and np.isfinite(phi).all()):
+        raise ValueError("theta and phi must be finite")
     cdef int n_vecs = theta.shape[0]
     cdef double out_theta = 0.0
     cdef double out_phi   = 0.0

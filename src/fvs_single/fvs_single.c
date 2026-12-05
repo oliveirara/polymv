@@ -43,7 +43,7 @@ void guess_single(int ell, const double *x, const double *y, const double *z,
 
   // Initialize variables for the minimum psi and the guess coordinates
   double psi_min = 1.0e300;
-  double guess[3];
+  double guess[3] = {0.0, 0.0, 1.0};
 
   // Calculate pixel coordinates
   for (int ipix = 0; ipix < npix_coarse; ipix++) {
