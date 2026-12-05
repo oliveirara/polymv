@@ -71,7 +71,7 @@ FUNCTIONS
 
 
 FILE
-    /home/renan/polymv-project/polymv/polymv/polymv.cpython-312-x86_64-linux-gnu.so
+    .../site-packages/polymv/polymv.cpython-312-x86_64-linux-gnu.so
 ```
 
 ---

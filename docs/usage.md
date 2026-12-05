@@ -146,3 +146,30 @@ np.vstack(fvs)[:, :5]
 array([[0.39372199, 1.30678037, 1.41442982, 1.18631234, 1.2620573 ],
        [5.54727987, 1.64990686, 0.53026658, 2.88028155, 0.76763323]])
 ```
+
+---
+
+## Single Fréchet Vector (`frechet_single`)
+
+`frechet_single` computes the Fréchet mean of an arbitrary set of unit vectors, given their polar
+(`theta`) and azimuthal (`phi`) angles in radians. It returns a single `(theta, phi)` pair, with
+`theta` in $[0, \pi]$ and `phi` in $[0, 2\pi)$.
+
+Unlike `fvs`, it assumes no antipodal symmetry and does not fold the result into the northern
+hemisphere. Multipole vectors are headless, so pass each vector together with its antipode (as
+`mvs` already does) and read the result as an axis.
+
+Using the multipole vectors of $\ell=3$ from above:
+
+```python
+mvs_l3 = utils.get_mvs_from_many(np.vstack(mvs_1500).T, 2, lmax, 3)
+polymv.frechet_single(mvs_l3[:, 0], mvs_l3[:, 1])
+```
+
+**Output:**
+```
+(1.306775940049884, 1.64988272416453)
+```
+
+This is the same axis as the $\ell=3$ entry of `fvs` above (`1.30678037, 1.64990686`), within
+about 5 arcseconds.
