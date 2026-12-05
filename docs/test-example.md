@@ -60,7 +60,7 @@ FUNCTIONS
             theta: polar angles in radians
             phi:   azimuthal angles in radians
         Returns:
-            (out_theta, out_phi): scalar floats of a single Fréchet Vector
+            (out_theta, out_phi): scalar floats
 
 
 FILE
@@ -165,7 +165,7 @@ print("(Theta Phi) ", fvs_single)
 ```
 
 **Output:**
-```
+```text
 CPU times: user 102 ms, sys: 1.99 ms, total: 104 ms
 Wall time: 103 ms
 (Theta Phi) (0.029493158924209985, 2.4531159345735434)
