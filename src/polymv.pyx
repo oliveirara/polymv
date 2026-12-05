@@ -67,7 +67,7 @@ def fvs(np.ndarray[double, ndim=1] input1, np.ndarray[double, ndim=1] input2, in
 
 
 
-def frechet_single(np.ndarray[double, ndim=1] theta, np.ndarray[double, ndim=1] phi):
+def frechet_single(theta, phi):
     """
     Compute a single Fréchet vector for an arbitrary set of polar unit vectors.
     Parameters:
@@ -76,18 +76,17 @@ def frechet_single(np.ndarray[double, ndim=1] theta, np.ndarray[double, ndim=1] 
     Returns:
         (out_theta, out_phi): scalar floats
     """
-    theta = np.ascontiguousarray(theta, dtype=np.float64)
-    phi   = np.ascontiguousarray(phi,   dtype=np.float64)
-    if theta.shape[0] != phi.shape[0]:
+    cdef np.ndarray[double, ndim=1, mode="c"] t = np.ascontiguousarray(theta, dtype=np.float64).ravel()
+    cdef np.ndarray[double, ndim=1, mode="c"] p = np.ascontiguousarray(phi, dtype=np.float64).ravel()
+    if t.shape[0] != p.shape[0]:
         raise ValueError("theta and phi must have the same length")
-    if theta.shape[0] == 0:
+    if t.shape[0] == 0:
         raise ValueError("theta and phi must be non-empty")
-    if not (np.isfinite(theta).all() and np.isfinite(phi).all()):
+    if not (np.isfinite(t).all() and np.isfinite(p).all()):
         raise ValueError("theta and phi must be finite")
-    cdef int n_vecs = theta.shape[0]
     cdef double out_theta = 0.0
     cdef double out_phi   = 0.0
-    fvs_single(&theta[0], &phi[0], n_vecs, &out_theta, &out_phi)
+    fvs_single(&t[0], &p[0], <int>t.shape[0], &out_theta, &out_phi)
     if not np.isfinite(out_theta) or not np.isfinite(out_phi):
         raise RuntimeError("frechet_single failed")
     return out_theta, out_phi
