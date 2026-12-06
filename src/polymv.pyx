@@ -1,5 +1,4 @@
 from libc.limits cimport INT_MAX
-from libc.stdlib cimport malloc, free
 cimport numpy as np
 import numpy as np
 
@@ -84,8 +83,12 @@ def frechet_single(theta, phi):
         (out_theta, out_phi): scalar floats, out_theta in [0, pi] and
         out_phi in [0, 2*pi)
     """
-    cdef np.ndarray[double, ndim=1, mode="c"] t = np.ascontiguousarray(theta, dtype=np.float64).ravel()
-    cdef np.ndarray[double, ndim=1, mode="c"] p = np.ascontiguousarray(phi, dtype=np.float64).ravel()
+    t_arr = np.asarray(theta, dtype=np.float64)
+    p_arr = np.asarray(phi, dtype=np.float64)
+    if t_arr.ndim != 1 or p_arr.ndim != 1:
+        raise ValueError("theta and phi must be 1D arrays")
+    cdef np.ndarray[double, ndim=1, mode="c"] t = np.ascontiguousarray(t_arr, dtype=np.float64)
+    cdef np.ndarray[double, ndim=1, mode="c"] p = np.ascontiguousarray(p_arr, dtype=np.float64)
     if t.shape[0] != p.shape[0]:
         raise ValueError("theta and phi must have the same length")
     if t.shape[0] == 0:

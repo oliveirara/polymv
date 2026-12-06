@@ -152,3 +152,36 @@ def test_length_validation():
         polymv.frechet_single(np.array([0.4, 0.5]), np.array([0.1]))
     with pytest.raises(ValueError):
         polymv.frechet_single(np.array([]), np.array([]))
+
+
+def test_ndim_validation():
+    with pytest.raises(ValueError):
+        polymv.frechet_single(np.array([[0.4, 0.5]]), np.array([[0.1, 0.2]]))
+    with pytest.raises(ValueError):
+        polymv.frechet_single(np.array(0.4), np.array(0.1))
+
+
+@pytest.mark.parametrize(
+    ("name", "north_theta", "north_phi"),
+    [
+        ("seam", np.array([1.2, 1.25]), np.array([TWO_PI - 0.01, 0.03])),
+        ("north-pole", np.array([0.005, 0.004]), np.array([0.5, 1.2])),
+        ("equatorial", np.array([np.pi / 2, 1.0]), np.array([0.4, 0.5])),
+    ],
+    ids=["seam", "north-pole", "equatorial"],
+)
+def test_fvs_no_boundary_clamping(name, north_theta, north_phi):
+    del name
+    theta = np.concatenate([north_theta, np.pi - north_theta])
+    phi = np.concatenate([north_phi, (north_phi + np.pi) % TWO_PI])
+    fvs_theta, fvs_phi = polymv.fvs(theta, phi, 2)
+    assert fvs_theta.shape == (1,)
+    assert fvs_phi.shape == (1,)
+    assert 0.0 <= fvs_theta[0] <= np.pi / 2
+    assert 0.0 <= fvs_phi[0] < TWO_PI
+
+    vectors = to_cartesian(theta, phi)
+    out = to_cartesian(fvs_theta[0], fvs_phi[0])
+    ref = reference_mean(vectors, np.random.default_rng(1))
+    f, f_ref = objective(out, vectors), objective(ref, vectors)
+    assert f <= f_ref + 1e-7 * max(1.0, f_ref)

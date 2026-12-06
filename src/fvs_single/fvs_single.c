@@ -1,3 +1,4 @@
+#include <float.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -81,7 +82,7 @@ static int guess_single(int n, const double *x, const double *y,
 
   /* Coarse pass over the full sky. */
   const long npix_coarse = 12L * NSIDE_COARSE * NSIDE_COARSE;
-  double psi_min = HUGE_VAL;
+  double psi_min = 0.0;
   double center[3] = {0.0, 0.0, 1.0};
   int found = 0;
 
@@ -89,7 +90,7 @@ static int guess_single(int n, const double *x, const double *y,
     double vec[3];
     pix2vec_ring(NSIDE_COARSE, ipix, vec);
     const double psi = sum_sq_geodesic(vec, n, x, y, z);
-    if (psi < psi_min) {
+    if (is_finite(psi) && (!found || psi < psi_min)) {
       psi_min = psi;
       center[0] = vec[0];
       center[1] = vec[1];
@@ -97,7 +98,7 @@ static int guess_single(int n, const double *x, const double *y,
       found = 1;
     }
   }
-  if (!found || !is_finite(psi_min)) {
+  if (!found) {
     return -1;
   }
 
@@ -125,7 +126,7 @@ static int guess_single(int n, const double *x, const double *y,
       continue;
     }
     const double psi = sum_sq_geodesic(vec, n, x, y, z);
-    if (psi < psi_min) {
+    if (is_finite(psi) && psi < psi_min) {
       psi_min = psi;
       best[0] = vec[0];
       best[1] = vec[1];
@@ -143,7 +144,7 @@ static double frechet_objective(unsigned dim, const double *v, double *grad,
                                 void *data) {
   (void)dim;
   if (v == NULL || data == NULL) {
-    return HUGE_VAL;
+    return DBL_MAX;
   }
 
   const SingleData *sd = (const SingleData *)data;
