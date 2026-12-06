@@ -33,6 +33,21 @@ NAME
     polymv.polymv
 
 FUNCTIONS
+    frechet_single(theta, phi)
+        Compute a single Fréchet vector for an arbitrary set of polar unit vectors.
+
+        No antipodal symmetry is assumed. Unlike fvs(), the result is not folded
+        into the northern hemisphere: for headless data, pass each vector together
+        with its antipode (as mvs() already does, whereas fvs() does not) and treat
+        the result as an axis.
+
+        Parameters:
+            theta: polar angles in radians
+            phi:   azimuthal angles in radians
+        Returns:
+            (out_theta, out_phi): scalar floats, out_theta in [0, pi] and
+            out_phi in [0, 2*pi)
+
     fvs(input1, input2, LMAX)
         Get Fréchet mean vectors in spherical coordinates for a multipole given a map based on lmax.
 
@@ -54,21 +69,9 @@ FUNCTIONS
 
         Returns:
             array: An array for all multipole vectors in spherical coordinates (theta, phi in radians) from l=2 to lmax.
-    frechet_single(theta, phi)
-        Compute a single Fréchet vector for an arbitrary set of polar unit vectors.
 
-        No antipodal symmetry is assumed. Unlike fvs(), the result is not folded
-        into the northern hemisphere: for headless data, pass each vector together
-        with its antipode (as mvs() already does, whereas fvs() does not) and treat
-        the result as an axis.
-
-        Parameters:
-            theta: polar angles in radians
-            phi:   azimuthal angles in radians
-        Returns:
-            (out_theta, out_phi): scalar floats, out_theta in [0, pi] and
-            out_phi in [0, 2*pi)
-
+DATA
+    __test__ = {}
 
 FILE
     .../site-packages/polymv/polymv.cpython-312-x86_64-linux-gnu.so
@@ -160,8 +163,8 @@ print("phi:", fvs[1][:5])
 
 **Output:**
 ```
-theta: [0.61105855 1.18990493 1.3201296  1.56128225 0.35433486]
-phi:   [4.30053475 2.58923118 4.61933201 6.0707641  0.62762944]
+theta: [0.61115963 1.18988711 1.3201637  1.56128946 0.35434628]
+phi:   [4.30047413 2.58925193 4.61926764 6.0707941  0.6275509 ]
 ```
 
 ---
@@ -175,4 +178,9 @@ theta = np.concatenate([fvs[0], np.pi - fvs[0]])
 phi = np.concatenate([fvs[1], (fvs[1] + np.pi) % (2 * np.pi)])
 fvs_single = polymv.frechet_single(theta, phi)
 print("(theta, phi) =", fvs_single)
+```
+
+**Output:**
+```text
+(theta, phi) = (1.5248878627384999, 3.9664478834879033)
 ```
